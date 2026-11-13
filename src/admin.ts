@@ -3,6 +3,9 @@ import type { CursorPage, FetchLike, Query, RequestOptions } from './http.ts';
 import type {
     AdminCoupon,
     AdminCouponInput,
+    AdminCurrency,
+    AdminCurrencyInput,
+    AdminCurrencyPage,
     AdminCustomer,
     AdminCustomerInput,
     AdminOffer,
@@ -101,6 +104,7 @@ export class AdminClient {
     readonly variantOptions;
     readonly variableProducts;
     readonly specTemplates;
+    readonly currencies;
 
     constructor(options: AdminClientOptions) {
         this.transport = new Transport({
@@ -474,6 +478,49 @@ export class AdminClient {
                 this.unwrap<AdminSpecTemplateDetail>(
                     'GET',
                     `/spec-templates/${id}`,
+                ),
+        };
+
+        /**
+         * The shop's other currencies and their exchange rates, by currency
+         * code (a plan that includes multiple currencies, else 403
+         * `plan_required`). A rate is what one unit of the shop's own
+         * currency, `meta.baseCurrency` on a page, is worth in it.
+         */
+        this.currencies = {
+            /** One page, the shop's own currency in `meta.baseCurrency`. */
+            list: (query: ListQuery = {}) =>
+                t.request<AdminCurrencyPage>('GET', '/currencies', { query }),
+            /** Every currency, fetching pages as you read. */
+            all: (query: ListQuery = {}) =>
+                t.paginate<AdminCurrency>('/currencies', query),
+            get: (code: string) =>
+                this.unwrap<AdminCurrency>(
+                    'GET',
+                    `/currencies/${encodeURIComponent(code)}`,
+                ),
+            /** The shop's own currency, or one it already offers, is refused (422 on `code`). */
+            create: (input: AdminCurrencyInput, options?: RequestOptions) =>
+                this.unwrap<AdminCurrency>('POST', '/currencies', {
+                    ...options,
+                    body: input,
+                }),
+            /** Changes only the fields sent: the rate, or whether shoppers can pick it. */
+            update: (
+                code: string,
+                changes: Partial<Omit<AdminCurrencyInput, 'code'>>,
+                options: UpdateOptions = {},
+            ) =>
+                this.unwrap<AdminCurrency>(
+                    'PATCH',
+                    `/currencies/${encodeURIComponent(code)}`,
+                    this.update(changes, options),
+                ),
+            /** Stops offering it; to hide it for a while, update `isEnabled` instead. */
+            delete: (code: string) =>
+                t.request<void>(
+                    'DELETE',
+                    `/currencies/${encodeURIComponent(code)}`,
                 ),
         };
     }

@@ -380,3 +380,43 @@ test("a variant may set any product field, and a property's unit reads as text b
     assert.ok(unit && !Array.isArray(unit));
     assert.equal(unit.en, 'cm');
 });
+
+test('currencies are read, added, changed and removed by code', async () => {
+    const eur = { id: 3, code: 'EUR', exchangeRate: 0.92, isEnabled: true };
+    const { fetch, requests } = fakeFetch(
+        json({
+            data: [eur],
+            links: {},
+            meta: { nextCursor: null, baseCurrency: 'USD' },
+        }),
+        json({ data: eur }, 201),
+        json({ data: { ...eur, exchangeRate: 0.95 } }),
+        new Response(null, { status: 204 }),
+    );
+    const admin = new AdminClient({ apiKey: 'sa_live_x', fetch });
+
+    const page = await admin.currencies.list();
+    await admin.currencies.create({ code: 'EUR', exchangeRate: 0.92 });
+    const changed = await admin.currencies.update(
+        'EUR',
+        { exchangeRate: 0.95 },
+        { unmodifiedSince: '2026-11-13T10:00:00Z' },
+    );
+    await admin.currencies.delete('EUR');
+
+    assert.equal(page.meta.baseCurrency, 'USD');
+    assert.equal(changed.exchangeRate, 0.95);
+    assert.deepEqual(
+        requests.map((request) => `${request.method} ${request.url}`),
+        [
+            'GET https://my.storehugs.com/api/admin/v1/currencies',
+            'POST https://my.storehugs.com/api/admin/v1/currencies',
+            'PATCH https://my.storehugs.com/api/admin/v1/currencies/EUR',
+            'DELETE https://my.storehugs.com/api/admin/v1/currencies/EUR',
+        ],
+    );
+    assert.equal(
+        requests[2]?.headers['If-Unmodified-Since'],
+        'Fri, 13 Nov 2026 10:00:00 GMT',
+    );
+});

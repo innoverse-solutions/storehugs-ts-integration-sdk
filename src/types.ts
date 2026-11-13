@@ -1,10 +1,13 @@
+import type { CursorPage } from './http.ts';
 import type {
     AdminProduct,
     AdminQuotation,
     AdminTaxonomyTerm,
     AdminVariableProduct,
     AppTokenResponse,
+    AdminCurrency,
     CouponInput,
+    CurrencyInput,
     InventoryItemInput,
     NumberedPageEnvelope,
     OfferInput,
@@ -46,6 +49,15 @@ export type AdminOfferInput = OfferInput;
 export type AdminQuotationInput = QuotationInput;
 export type InventoryItem = InventoryItemInput;
 export type AdminUnitInput = UnitInput & { name: string };
+export type AdminCurrencyInput = CurrencyInput & {
+    /** An ISO 4217 code, such as `EUR`. */
+    code: string;
+    exchangeRate: number;
+};
+/** A page of the shop's other currencies, with its own currency in `meta.baseCurrency`. */
+export type AdminCurrencyPage = CursorPage<AdminCurrency> & {
+    meta: { baseCurrency: string };
+};
 export type AdminVariantOptionInput = VariantOptionInput & { name: string };
 export type AdminVariantValueInput = VariantValueInput & { name: string };
 export type AdminVariableProductInput = VariableProductInput & {

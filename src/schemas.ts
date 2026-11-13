@@ -110,6 +110,8 @@ export type AdminApiScope =
     | 'reviews:write'
     | 'quotations:read'
     | 'quotations:write'
+    | 'currencies:read'
+    | 'currencies:write'
     | 'webhooks:read'
     | 'webhooks:write';
 
@@ -128,7 +130,10 @@ export type SubscribableWebhookEvent =
     | 'quotation.created'
     | 'quotation.status_changed'
     | 'enquiry.created'
-    | 'enquiry.status_changed';
+    | 'enquiry.status_changed'
+    | 'currency.created'
+    | 'currency.updated'
+    | 'currency.deleted';
 
 export type WebhookEvent =
     | 'order.created'
@@ -146,6 +151,9 @@ export type WebhookEvent =
     | 'quotation.status_changed'
     | 'enquiry.created'
     | 'enquiry.status_changed'
+    | 'currency.created'
+    | 'currency.updated'
+    | 'currency.deleted'
     | 'ping';
 
 export interface StorefrontShop {
@@ -155,7 +163,15 @@ export interface StorefrontShop {
     locale: string;
     defaultLanguage: string;
     languages: Array<string>;
+    /** The base currency every price in the API is in. */
     currency: string;
+    /** The base currency first, then each other currency the shop offers. Multiply a price by `exchangeRate` to show it in that currency. */
+    currencies: Array<{
+        code: string;
+        /** What one unit of the base currency is worth in this one (1 for the base currency). */
+        exchangeRate: number;
+        isBase: boolean;
+    }>;
     pricesIncludeTax: boolean;
     paymentMethods: Array<{
         id: string;
@@ -163,7 +179,7 @@ export interface StorefrontShop {
     }>;
     /** False when the shop takes no orders through a cart (cart endpoints answer 409 `cart_disabled`). */
     cartAvailable: boolean;
-    /** Whether `POST /api/v1/cart/shipping-estimate` is available. */
+    /** Whether `POST /api/v1/cart/shipping-estimate` is available, which follows the shop's cart shipping calculator setting. */
     shippingEstimates: boolean;
     /** The merchant's own site, where checkout sends shoppers back to. */
     siteUrl: string | null;
@@ -876,6 +892,24 @@ export interface AdminUnit {
     products: number;
     createdAt: string | null;
     updatedAt: string | null;
+}
+
+export interface AdminCurrency {
+    id: number;
+    code: string;
+    /** What one unit of the shop's own currency is worth in this one. */
+    exchangeRate: number;
+    /** Whether shoppers can pick it. */
+    isEnabled: boolean;
+    createdAt: string | null;
+    updatedAt: string | null;
+}
+
+export interface CurrencyInput {
+    /** What one unit of the shop's own currency is worth in this one. */
+    exchangeRate?: number;
+    /** Whether shoppers can pick it. True by default. */
+    isEnabled?: boolean;
 }
 
 export interface UnitInput {
