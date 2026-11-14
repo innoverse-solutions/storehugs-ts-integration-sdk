@@ -142,7 +142,17 @@ test('classifications are listed, and a classification names its terms by slug',
                 },
             ],
         }),
-        json({ data: [{ id: 7, slug: 'acme', name: 'Acme', children: [] }] }),
+        json({
+            data: [
+                {
+                    id: 7,
+                    slug: 'acme',
+                    name: 'Acme',
+                    image: null,
+                    children: [],
+                },
+            ],
+        }),
     );
     const storefront = new StorefrontClient({
         host: 'acme.storehugs.com',

@@ -270,6 +270,8 @@ export interface TaxonomyTerm {
     id: number;
     slug: string;
     name: string | null;
+    /** The term's picture (a category or brand image), or null when it has none. */
+    image: string | null;
     children: Array<TaxonomyTerm>;
 }
 
