@@ -582,6 +582,8 @@ export interface AdminProduct {
     status: boolean;
     isFeatured: boolean | null;
     noindex: boolean | null;
+    /** Paid before it ships: checkout offers no cash on delivery while it is in the cart. Coming soon products are always paid upfront too. */
+    requiresPrepayment: boolean;
     price: number | null;
     salePrice: number | null;
     isSaleScheduled: boolean | null;
@@ -666,6 +668,8 @@ export interface ProductInput {
     status?: boolean;
     isFeatured?: boolean | null;
     noindex?: boolean | null;
+    /** Paid before it ships: checkout offers no cash on delivery while it is in the cart. */
+    requiresPrepayment?: boolean | null;
     weight?: number | null;
     length?: number | null;
     width?: number | null;
