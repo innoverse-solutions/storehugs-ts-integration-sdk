@@ -326,6 +326,12 @@ export interface CartItem {
     title: string | null;
     image: string | null;
     quantity: number;
+    /** A coming soon product bought as a pre-order: paid upfront, shipped once in stock. */
+    isPreorder: boolean;
+    /** When a pre-order's product is expected. */
+    availableOn: string | null;
+    /** Paid before it ships (pre-orders always): the shop's checkout offers no cash on delivery while it is in the cart. */
+    requiresPrepayment: boolean;
     unitPrice: Money;
     lineTotal: Money;
 }
@@ -485,6 +491,8 @@ export interface Order {
         title: string | null;
         sku: string | null;
         quantity: number;
+        /** Bought as a pre-order: it ships once the product is in stock. */
+        isPreorder: boolean;
         unitPrice: Money;
         total: Money;
     }>;

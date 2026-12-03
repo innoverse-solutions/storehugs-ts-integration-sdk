@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-12-04
+
+- `CartItem` gains `isPreorder`, `availableOn` and `requiresPrepayment`, and an order's items (`Order`, and order webhooks) gain `isPreorder`: which lines are pre-orders, shipped once in stock.
+
 ## 0.4.0 — 2026-12-04
 
 - Coming soon and pre-orders. `stockStatus` takes `coming_soon` (`AdminProduct`, `ProductInput`, `VariantInput`, `admin.setInventory()`): the product isn't out yet, and is sold only as a pre-order while it takes them. `AdminProduct`, `ProductInput` and `VariantInput` gain `availableOn` (the expected date, Y-m-d) and `allowsPreorder` (Pro and Business plans; elsewhere it must be false). On the storefront, `ProductSummary` and its variants gain `comingSoon`, `preorder` (can be pre-ordered now: paid upfront, shipped once in stock) and `availableOn`. `inStock` stays false for a pre-order.
