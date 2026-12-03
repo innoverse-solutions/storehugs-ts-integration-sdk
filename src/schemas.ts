@@ -198,7 +198,14 @@ export interface ProductSummary {
     price: Money;
     regularPrice: Money;
     onSale: boolean;
+    /** In stock right now (a pre-order is not). */
     inStock: boolean;
+    /** Not out yet: bought only as a pre-order while `preorder` is true. */
+    comingSoon: boolean;
+    /** Coming soon and can be pre-ordered now: paid upfront (no cash on delivery), shipped once in stock. */
+    preorder: boolean;
+    /** When a coming soon product is expected. */
+    availableOn: string | null;
     rating: Rating;
     image: string | null;
 }
@@ -251,6 +258,12 @@ export type ProductDetail = ProductSummary & {
         }>;
         price: Money;
         inStock: boolean;
+        /** Not out yet: bought only as a pre-order while `preorder` is true. */
+        comingSoon: boolean;
+        /** Coming soon and can be pre-ordered now: paid upfront (no cash on delivery), shipped once in stock. */
+        preorder: boolean;
+        /** When a coming soon product is expected. */
+        availableOn: string | null;
     }>;
 };
 
@@ -578,7 +591,11 @@ export interface AdminProduct {
     manageStock: boolean | null;
     stockQuantity: number | null;
     lowStockAmount: number | null;
-    stockStatus: 'in_stock' | 'out_of_stock' | null;
+    stockStatus: 'in_stock' | 'out_of_stock' | 'coming_soon' | null;
+    /** When a coming soon product is expected. */
+    availableOn: string | null;
+    /** A coming soon product takes pre-orders (Pro and Business plans). */
+    allowsPreorder: boolean;
     unitId: number | null;
     taxClassId: number | null;
     weight: number | null;
@@ -631,7 +648,11 @@ export interface ProductInput {
     wholesalePrice?: number | null;
     manageStock?: boolean | null;
     stockQuantity?: number | null;
-    stockStatus?: 'in_stock' | 'out_of_stock' | null;
+    stockStatus?: 'in_stock' | 'out_of_stock' | 'coming_soon' | null;
+    /** Y-m-d: when a coming soon product is expected, shown to shoppers. */
+    availableOn?: string | null;
+    /** Let shoppers pre-order a coming soon product, paid upfront. Only on Pro and Business plans: elsewhere it must be false. */
+    allowsPreorder?: boolean | null;
     lowStockAmount?: number | null;
     /** The unit it is sold in, from `GET /api/admin/v1/units`. */
     unitId?: number | null;
@@ -676,7 +697,7 @@ export interface InventoryItemInput {
     /** Turns stock tracking on. */
     stockQuantity?: number | null;
     /** Turns stock tracking off. */
-    stockStatus?: 'in_stock' | 'out_of_stock' | null;
+    stockStatus?: 'in_stock' | 'out_of_stock' | 'coming_soon' | null;
 }
 
 export interface InventoryResult {
@@ -827,7 +848,11 @@ export interface VariantInput {
     salePrice?: number | null;
     manageStock?: boolean | null;
     stockQuantity?: number | null;
-    stockStatus?: 'in_stock' | 'out_of_stock' | null;
+    stockStatus?: 'in_stock' | 'out_of_stock' | 'coming_soon' | null;
+    /** Y-m-d: when a coming soon product is expected, shown to shoppers. */
+    availableOn?: string | null;
+    /** Let shoppers pre-order a coming soon product, paid upfront. Only on Pro and Business plans: elsewhere it must be false. */
+    allowsPreorder?: boolean | null;
     lowStockAmount?: number | null;
     /** Published. Defaults to the shared value, else false (hidden). */
     status?: boolean;

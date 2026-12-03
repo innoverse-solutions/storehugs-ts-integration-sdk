@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Coming soon and pre-orders. `stockStatus` takes `coming_soon` (`AdminProduct`, `ProductInput`, `VariantInput`, `admin.setInventory()`): the product isn't out yet, and is sold only as a pre-order while it takes them. `AdminProduct`, `ProductInput` and `VariantInput` gain `availableOn` (the expected date, Y-m-d) and `allowsPreorder` (Pro and Business plans; elsewhere it must be false). On the storefront, `ProductSummary` and its variants gain `comingSoon`, `preorder` (can be pre-ordered now: paid upfront, shipped once in stock) and `availableOn`. `inStock` stays false for a pre-order.
 - `admin.currencies`: list, read, add, update and remove the shop's other currencies and their exchange rates, by currency code (`AdminCurrency`). A page's `meta.baseCurrency` is the shop's own currency, which every rate is relative to. Needs a plan that includes multiple currencies (else 403 `plan_required`) and the new `currencies:read` and `currencies:write` scopes.
 - Webhooks: `currency.created`, `currency.updated` (with `previousExchangeRate` and `previousIsEnabled`) and `currency.deleted`, in `WebhookEvent` and `SubscribableWebhookEvent`; endpoints need `currencies:read` to take them.
 - Types regenerated from the current spec. `StorefrontShop` gains `currencies`: the base currency first, then each other one the shop offers, with its `exchangeRate`. `TaxonomyTerm` gains `image`: the term's picture URL (a category or brand image), or null.

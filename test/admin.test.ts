@@ -420,3 +420,41 @@ test('currencies are read, added, changed and removed by code', async () => {
         'Fri, 13 Nov 2026 10:00:00 GMT',
     );
 });
+
+test('a product is marked coming soon by its stock status, with its pre-order fields read back', async () => {
+    const { fetch, requests } = fakeFetch(
+        json({
+            data: [
+                {
+                    id: 4,
+                    sku: 'CONSOLE',
+                    manageStock: false,
+                    stockQuantity: 0,
+                    stockStatus: 'coming_soon',
+                    updatedAt: '2026-12-04T10:00:00+00:00',
+                },
+            ],
+        }),
+        json({
+            data: {
+                id: 4,
+                stockStatus: 'coming_soon',
+                availableOn: '2027-03-01',
+                allowsPreorder: true,
+            },
+        }),
+    );
+    const admin = new AdminClient({ apiKey: 'sa_live_x', fetch });
+
+    const [result] = await admin.setInventory([
+        { sku: 'CONSOLE', stockStatus: 'coming_soon' },
+    ]);
+    const product = await admin.products.get(4);
+
+    assert.deepEqual(requests[0]?.body, {
+        items: [{ sku: 'CONSOLE', stockStatus: 'coming_soon' }],
+    });
+    assert.equal(result?.stockStatus, 'coming_soon');
+    assert.equal(product.availableOn, '2027-03-01');
+    assert.equal(product.allowsPreorder, true);
+});
