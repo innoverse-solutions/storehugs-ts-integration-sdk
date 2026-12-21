@@ -488,7 +488,10 @@ export class AdminClient {
          * currency, `meta.baseCurrency` on a page, is worth in it.
          */
         this.currencies = {
-            /** One page, the shop's own currency in `meta.baseCurrency`. */
+            /**
+             * One page, the shop's own currency in `meta.baseCurrency` and
+             * whether shoppers see it in `meta.showBaseCurrency`.
+             */
             list: (query: ListQuery = {}) =>
                 t.request<AdminCurrencyPage>('GET', '/currencies', { query }),
             /** Every currency, fetching pages as you read. */

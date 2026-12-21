@@ -172,6 +172,8 @@ export interface StorefrontShop {
         exchangeRate: number;
         isBase: boolean;
     }>;
+    /** False when the merchant never shows prices in the base currency (a setting on their Currencies page). Prices still arrive in it; show them converted into one of the other `currencies`. */
+    showsBaseCurrency: boolean;
     pricesIncludeTax: boolean;
     paymentMethods: Array<{
         id: string;
@@ -519,6 +521,8 @@ export interface AdminShop {
     storefrontUrl: string;
     isLive: boolean;
     currency: string;
+    /** The Currencies page's "Show the base currency in the currency switcher". False hides `currency` from shoppers while another currency is enabled; prices are still stored in it. */
+    showBaseCurrency: boolean;
     defaultLanguage: string;
     languages: Array<string>;
     timezone: string | null;

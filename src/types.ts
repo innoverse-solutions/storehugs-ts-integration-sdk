@@ -54,9 +54,12 @@ export type AdminCurrencyInput = CurrencyInput & {
     code: string;
     exchangeRate: number;
 };
-/** A page of the shop's other currencies, with its own currency in `meta.baseCurrency`. */
+/**
+ * A page of the shop's other currencies, with its own currency in
+ * `meta.baseCurrency` and whether shoppers see it in `meta.showBaseCurrency`.
+ */
 export type AdminCurrencyPage = CursorPage<AdminCurrency> & {
-    meta: { baseCurrency: string };
+    meta: { baseCurrency: string; showBaseCurrency: boolean };
 };
 export type AdminVariantOptionInput = VariantOptionInput & { name: string };
 export type AdminVariantValueInput = VariantValueInput & { name: string };

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 2026-12-21
+
+- A shop can hide its base currency from shoppers (the Currencies page's "Show the base currency in the currency switcher"). `StorefrontShop` gains `showsBaseCurrency`: when false, show prices converted into one of the other `currencies`, never in the base currency they arrive in. On the Admin API, `AdminShop` gains `showBaseCurrency` and `AdminCurrencyPage`'s `meta` gains `showBaseCurrency`.
+
 ## 0.4.1 — 2026-12-04
 
 - `CartItem` gains `isPreorder`, `availableOn` and `requiresPrepayment`, and an order's items (`Order`, and order webhooks) gain `isPreorder`: which lines are pre-orders, shipped once in stock.

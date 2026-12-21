@@ -387,7 +387,11 @@ test('currencies are read, added, changed and removed by code', async () => {
         json({
             data: [eur],
             links: {},
-            meta: { nextCursor: null, baseCurrency: 'USD' },
+            meta: {
+                nextCursor: null,
+                baseCurrency: 'USD',
+                showBaseCurrency: false,
+            },
         }),
         json({ data: eur }, 201),
         json({ data: { ...eur, exchangeRate: 0.95 } }),
@@ -405,6 +409,7 @@ test('currencies are read, added, changed and removed by code', async () => {
     await admin.currencies.delete('EUR');
 
     assert.equal(page.meta.baseCurrency, 'USD');
+    assert.equal(page.meta.showBaseCurrency, false);
     assert.equal(changed.exchangeRate, 0.95);
     assert.deepEqual(
         requests.map((request) => `${request.method} ${request.url}`),
