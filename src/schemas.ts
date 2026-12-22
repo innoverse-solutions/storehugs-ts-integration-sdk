@@ -222,6 +222,8 @@ export type ProductDetail = ProductSummary & {
     /** Null when the product doesn't track stock. */
     stockQuantity: number | null;
     images: Array<string>;
+    /** A video in the product page's gallery, after the main image: a YouTube or Vimeo link, or an https link to a video file (MP4, M4V, WebM, OGV, MOV). */
+    videoUrl: string | null;
     categories: Array<{
         id: number;
         slug: string;
@@ -589,6 +591,8 @@ export interface AdminProduct {
     partNumber: string | null;
     type: 'physical' | 'digital';
     downloadLimit: number | null;
+    /** A video in the product page's gallery, after the main image: a YouTube or Vimeo link, or an https link to a video file (MP4, M4V, WebM, OGV, MOV). */
+    videoUrl: string | null;
     documentUrl: string | null;
     /** True when published. */
     status: boolean;
@@ -675,6 +679,8 @@ export interface ProductInput {
     /** Required for a digital product; a public https file URL. */
     digitalUrl?: string | null;
     downloadLimit?: number | null;
+    /** A video in the product page's gallery, after the main image: a YouTube or Vimeo link, or an https link to a video file (MP4, M4V, WebM, OGV, MOV). */
+    videoUrl?: string | null;
     documentUrl?: string | null;
     /** Published. Defaults to false (hidden) when creating. */
     status?: boolean;
