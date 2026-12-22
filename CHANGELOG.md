@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.3 — 2026-12-22
 
 - `videoUrl`: one video for the product page's gallery, shown after the main image: a YouTube or Vimeo link, or an https link to a video file, up to 500 characters. `ProductDetail` and `AdminProduct` gain it (null without one), and `ProductInput` takes it: null removes the video.
 
