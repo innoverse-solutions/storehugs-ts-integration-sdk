@@ -463,3 +463,21 @@ test('a product is marked coming soon by its stock status, with its pre-order fi
     assert.equal(product.availableOn, '2027-03-01');
     assert.equal(product.allowsPreorder, true);
 });
+
+test('a product video is set, read back and removed with null', async () => {
+    const videoUrl = 'https://youtu.be/dQw4w9WgXcQ';
+    const { fetch, requests } = fakeFetch(
+        json({ data: { id: 4, videoUrl }, warnings: [] }),
+        json({ data: { id: 4, videoUrl } }),
+        json({ data: { id: 4, videoUrl: null }, warnings: [] }),
+    );
+    const admin = new AdminClient({ apiKey: 'sa_live_x', fetch });
+
+    await admin.products.update(4, { videoUrl });
+    const product = await admin.products.get(4);
+    await admin.products.update(4, { videoUrl: null });
+
+    assert.deepEqual(requests[0]?.body, { videoUrl });
+    assert.equal(product.videoUrl, videoUrl);
+    assert.deepEqual(requests[2]?.body, { videoUrl: null });
+});
